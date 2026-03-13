@@ -1,0 +1,6 @@
+#!/bin/bash
+
+
+export PATH=$NODE22_HOME/bin:$PATH
+echo "node version: $(node --version)"
+
