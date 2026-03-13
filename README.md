@@ -1,12 +1,13 @@
 # 🥊 Boxer Game
 
-A browser-based 2D boxing game built with React, TypeScript, and Vite. Fight against an AI opponent in a 100×100 tile ring using keyboard controls.
+A browser-based 2D boxing game built with React, TypeScript, and Vite. Fight against an AI opponent in a 25×25 tile ring using keyboard controls.
 
 ## Gameplay
 
-- You control the **blue boxer**; the **red boxer** is controlled by the AI.
+- You control the **blue boxer** (starts at the bottom, facing up); the **red boxer** is the AI.
 - Both boxers start with **10 HP**. The first to reach 0 loses.
-- Boxers always **face each other**. A punch extends your arm 3 tiles in that direction.
+- Boxers always **face each other**. Each boxer has **two arms**, one on each side, that extend **diagonally** from the front corners of the body.
+- Throw a punch to extend an arm 3 tiles diagonally. Only **one arm can be extended at a time**.
 - A punch lands when the extended arm overlaps the opponent's 2×2 body, dealing **1 HP** damage and knocking the opponent backward.
 - You cannot walk into the opponent's body tiles.
 
@@ -14,34 +15,50 @@ A browser-based 2D boxing game built with React, TypeScript, and Vite. Fight aga
 
 | Action | Keys |
 |--------|------|
-| Move up | `W` / `↑` |
-| Move down | `S` / `↓` |
-| Move left | `A` / `←` |
-| Move right | `D` / `→` |
-| Punch | `Space` |
+| Move up | `W` |
+| Move down | `S` |
+| Move left | `A` |
+| Move right | `D` |
+| Punch left arm | `J` (right hand index) |
+| Punch right arm | `K` (right hand middle) |
+
+Left hand on WASD for movement, right hand on J/K for punching — designed for comfortable two-handed play.
 
 ### Mechanics
 
 | Rule | Value |
 |------|-------|
-| Ring size | 100 × 100 tiles |
+| Ring size | 25 × 25 tiles |
 | Boxer body | 2 × 2 tiles |
-| Max arm reach (punch) | 3 tiles |
-| Move speed | 2 tiles / second |
-| Punch cooldown | 1 second |
+| Arm reach (punch) | 3 tiles (diagonal) |
+| Max move speed | 2 tiles / second |
+| Punch cooldown (normal) | 700 ms |
 | Arm retract delay | 300 ms |
 | Starting HP | 10 |
+| Stun on hit | 50% chance, 100–500 ms |
+
+### Difficulty Levels
+
+Select difficulty before or during the game. Switching difficulty restarts the match.
+
+| Difficulty | Player move | Player punch | AI move | AI punch |
+|-----------|------------|-------------|---------|---------|
+| Easy   | 300 ms | 500 ms  | 900 ms | 2000 ms |
+| Normal | 400 ms | 700 ms  | 600 ms | 1400 ms |
+| Hard   | 500 ms | 1000 ms | 400 ms | 900 ms  |
+
+*(Lower interval = faster action — Easy gives the player a clear speed and punch-rate advantage; Hard gives those advantages to the AI.)*
 
 ## Project Structure
 
 ```
 src/
   game/
-    types.ts      – Shared types (GameState, Boxer, Position, Direction)
-    logic.ts      – Pure game logic: movement, collision, punching, knockback, timers
+    types.ts      – Shared types (GameState, Boxer, Arm, Position, Direction, Difficulty)
+    logic.ts      – Pure game logic: movement, collision, diagonal arm geometry, punching, timers
     ai.ts         – AI logic: chases the player and punches when in range
   __tests__/
-    logic.test.ts – Unit tests for game logic (23 tests)
+    logic.test.ts – Unit tests for game logic (34 tests)
   App.tsx         – React component: game loop, canvas renderer, keyboard input, HUD
 ```
 

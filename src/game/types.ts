@@ -14,10 +14,12 @@ export interface Arm {
 }
 
 export interface Boxer {
-  pos: Position;       // top-left of the 2×2 body
+  pos: Position;         // top-left of the 2×2 body
+  facing: 'up' | 'down'; // fixed for the whole match
   hp: number;
   moveCooldown: number;
-  arms: [Arm, Arm];   // [arm0 (screen-left), arm1 (screen-right)]
+  stunTimer: number;     // ms remaining; cannot punch while > 0
+  arms: [Arm, Arm];     // [arm0 (screen-left), arm1 (screen-right)]
 }
 
 export interface GameState {
