@@ -1,9 +1,7 @@
 ## Boxer Game app POC
-AI auto generated application.
 
-## General Specs
+## General Requirements
 * use Typescript as the language and React as the framework. 
-* run `. ./setenv` to set env variables for node.
 * be able to run on browser.
 * can be controlled by keyboard. Keys should be distributed in a way a human player can easily use two hands to play.
 * minimal code base, implementation should be as simple as possible.
